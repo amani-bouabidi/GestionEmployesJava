@@ -52,5 +52,25 @@ public class Main {
         System.out.println("\n=== Suppression ===");
         societe.supprimerEmploye(e1);
         societe.displayEmploye();
+
+        //Affectation
+        System.out.println("\n=== Affectation ===");
+        AffectationHashMap ahm = new AffectationHashMap();
+
+        Departement d1 = new Departement(10, "Informatique", 5);
+        Departement d2 = new Departement(20, "Finance", 3);
+        Departement d3 = new Departement(30, "RH", 4);
+
+        ahm.ajouterEmployeDepartement(e1, d1);
+        ahm.ajouterEmployeDepartement(e2, d2);
+        ahm.ajouterEmployeDepartement(e3, d3);
+
+        ahm.afficherEmployesEtDepartements();
+        //ajouter un même employé dans deux départements
+        Departement d4 = new Departement(40, "Marketing", 2);
+
+        ahm.ajouterEmployeDepartement(e1, d4);
+
+        ahm.afficherEmployesEtDepartements();
     }
 }
